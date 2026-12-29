@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mysite
+  datasource:   # 数据源
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/my_site?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai}
+    username: ${DB_USER:renjuan}    # 数据库用户名
+    password: ${DB_PASS:renjuan}    # 数据库密码
+    driver-class-name: com.mysql.cj.jdbc.Driver    # 驱动类
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
